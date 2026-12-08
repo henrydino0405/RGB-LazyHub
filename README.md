@@ -48,10 +48,12 @@ RGB Hub talks only to OpenRGB on your own computer. It collects nothing and send
 You need Python 3.13, [Inno Setup 6](https://jrsoftware.org/isinfo.php), and the [OpenRGB 1.1](https://codeberg.org/OpenRGB/OpenRGB/releases/tag/release_1.1) Windows 64-bit zip unpacked into `openrgb\`, so that `openrgb\OpenRGB Windows 64-bit\OpenRGB.exe` exists.
 
 ```powershell
-py -m pip install -r requirements.txt pyinstaller
+py -m pip install -r requirements-build.txt
 py rgb_hub.pyw      # run from source
 .\build.ps1         # test and build the installer into dist\
 ```
+
+GitHub Actions does the same for every change ([build.yml](.github/workflows/build.yml)). To release a version, change `APP_VERSION` in `rgb_hub.pyw` and push a matching tag such as `v1.2.0`: a draft release with the installer is prepared, ready to be published by hand.
 
 | File | Contents |
 | --- | --- |
